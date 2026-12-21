@@ -1,493 +1,172 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Qwiksy — Authentic Gujarati Instant Premixes | Since 1991</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #FFF8EF; --card: #FFFFFF; --navy: #122A4D; --navy2: #1E3D6B;
-      --orange: #F5821F; --orangeD: #D96A0F; --text: #122A4D;
-      --soft: #5B6472; --border: #FFE0C0; --shadow: 0 6px 24px rgba(18,42,77,0.10);
-    }
-    [data-theme="dark"] {
-      --bg: #0D1117; --card: #1C2533; --navy: #F8FAFC; --navy2: #E2E8F0;
-      --text: #F8FAFC; --soft: #CBD5E1; --border: #2D3748; --shadow: 0 8px 28px rgba(0,0,0,0.45);
-    }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg); color: var(--text); min-height: 100vh;
-      display: flex; flex-direction: column; transition: background .25s, color .25s;
-    }
-    a { text-decoration: none; color: inherit; }
-    .demo-banner {
-      background: #0B132B; color: #E2E8F0; padding: 8px 20px; font-size: 12.5px;
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-      border-bottom: 1px solid rgba(245,130,31,0.35);
-    }
-    .demo-banner a { color: #FFB066; font-weight: 700; }
-    .header {
-      position: sticky; top: 0; z-index: 100; background: #122A4D; color: #fff;
-      padding: 12px 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
-    }
-    .header-inner {
-      max-width: 1220px; margin: 0 auto; display: flex; align-items: center;
-      justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
-    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 20px; }
-    .brand img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid #F5821F; }
-    .brand span { color: #F5821F; }
-    .nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
-    .nav-btn {
-      background: transparent; color: rgba(255,255,255,0.88); border: 1px solid transparent;
-      padding: 7px 13px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
-    }
-    .nav-btn:hover, .nav-btn.active { background: rgba(245,130,31,0.2); border-color: rgba(245,130,31,0.5); color: #fff; }
-    .cart-pill { background: #F5821F; color: #fff !important; }
-    .theme-btn {
-      background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);
-      padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600;
-    }
-    .hero {
-      background: linear-gradient(135deg, #0D1117 0%, #122A4D 52%, #1E3D6B 100%);
-      color: #fff; padding: 64px 24px; position: relative; overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px; align-items: center;
-    }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 15px; border-radius: 999px;
-      background: rgba(245,130,31,0.16); border: 1px solid rgba(245,130,31,0.4);
-      color: #F5821F; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .hero h1 { font-size: clamp(30px, 4.5vw, 52px); line-height: 1.15; font-weight: 900; margin-bottom: 16px; }
-    .hero h1 span { color: #F5821F; }
-    .hero p { color: rgba(255,255,255,0.78); font-size: 16px; line-height: 1.7; max-width: 500px; margin-bottom: 26px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 11px 22px; border-radius: 10px;
-      font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid transparent; transition: .2s;
-    }
-    .btn-orange { background: #F5821F; color: #fff; }
-    .btn-orange:hover { background: #D96A0F; }
-    .btn-outline-light { background: transparent; color: #fff; border-color: rgba(255,255,255,0.4); }
-    .btn-outline-light:hover { background: rgba(255,255,255,0.12); }
-    .hero-ring-wrap { position: relative; width: 320px; height: 320px; margin: 0 auto; }
-    .hero-ring-spin {
-      position: absolute; inset: -12px; border-radius: 50%; border: 2.5px dashed rgba(245,130,31,0.55);
-      animation: spin 18s linear infinite;
-    }
-    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    .hero-circle {
-      width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
-      border: 4px solid rgba(245,130,31,0.5); box-shadow: 0 20px 50px rgba(0,0,0,0.45);
-    }
-    .hero-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .badge-veg, .badge-1991 {
-      position: absolute; padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 800; color: #fff;
-    }
-    .badge-veg { top: 14px; left: -6px; background: #1a7a3a; }
-    .badge-1991 { bottom: 16px; right: -6px; background: #F5821F; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px 72px; flex: 1; width: 100%; }
-    .combo-box {
-      background: linear-gradient(135deg, #122A4D, #1E3D6B); color: #fff; border: 2px solid #F5821F;
-      border-radius: 18px; padding: 24px 28px; margin-bottom: 30px; display: flex;
-      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-    }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; align-items: center; }
-    .cat-btn {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
-      color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .cat-btn.active { background: #F5821F; color: #fff; border-color: #F5821F; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 22px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
-      box-shadow: var(--shadow); display: flex; flex-direction: column;
-    }
-    .card-img { position: relative; height: 185px; background: #1e293b; overflow: hidden; }
-    .card-img img { width: 100%; height: 100%; object-fit: cover; }
-    .card-tag {
-      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 999px;
-      background: rgba(18,42,77,0.88); color: #fff; font-size: 11px; font-weight: 700;
-    }
-    .wish-btn {
-      position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
-      border: none; background: rgba(255,255,255,0.92); cursor: pointer; font-size: 15px;
-    }
-    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .card-cat { font-size: 11px; font-weight: 700; color: #F5821F; text-transform: uppercase; }
-    .card-desc { font-size: 13.5px; color: var(--soft); line-height: 1.5; flex: 1; }
-    .card-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
-    .price { font-size: 18px; font-weight: 800; }
-    .panel {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 24px; box-shadow: var(--shadow);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 11px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--soft); font-size: 12px; text-transform: uppercase; }
-    input, textarea, select {
-      width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px;
-    }
-    .footer {
-      background: #0D1117; color: #CBD5E1; text-align: center; padding: 22px; font-size: 13px;
-      border-top: 1px solid #1E293B;
-    }
-    .toast {
-      position: fixed; bottom: 20px; right: 20px; z-index: 300; background: #122A4D; color: #fff;
-      border: 1px solid #F5821F; padding: 12px 18px; border-radius: 12px; font-size: 13.5px;
-      font-weight: 600; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    @media (max-width: 820px) { .hero-inner { grid-template-columns: 1fr; text-align: center; } .btn-row { justify-content: center; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qwiksy — Swad jo Dill mein rahe</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif;background:#F8FAFC;color:#0f172a}
+button{font:inherit;cursor:pointer}
+.topbar{background:#122A4D;color:#FFFFFF;text-align:center;padding:7px 16px;font-size:13px;font-weight:600;letter-spacing:.02em}
+.topbar.marquee{height:32px;overflow:hidden;white-space:nowrap;padding:0;font-size:12px}
+.marquee-track{display:inline-block;padding-top:7px;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+header{position:sticky;top:0;z-index:50;background:#FFFFFF;color:#122A4D;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 24px;border-bottom:1.5px solid rgba(148,163,184,.3);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .ring{width:46px;height:46px;border-radius:50%;border:2px dashed #F5821F;padding:2px}
+.brand .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.brand strong{font-size:18px;color:#F5821F;display:block;line-height:1.1}
+.brand span{font-size:11px;opacity:.75}
+nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:none;padding:8px 13px;border-radius:8px;font-size:14px;font-weight:600;color:#5B6472}
+nav button.active{background:#FFF0E2;color:#F5821F}
+.login-btn{background:#F5821F!important;color:#FFFFFF!important;border-radius:10px!important;padding:9px 18px!important;font-weight:700!important}
+.hero{background:linear-gradient(135deg, #0D1117 0%, #122A4D 55%, #1E3D6B 100%);color:#FFFFFF;padding:60px 24px}
+.hero-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero-inner.centered{grid-template-columns:1fr;text-align:center}
+.eyebrow{display:inline-flex;padding:7px 16px;border-radius:999px;border:1.5px solid #F5821F;color:#F5821F;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px;background:rgba(255,255,255,.12)}
+.eyebrow.solid{background:#F5821F;color:#fff}
+.eyebrow.kicker{border:none;background:none;letter-spacing:3px;padding:0}
+h1{font-size:clamp(32px,4.5vw,54px);font-weight:900;line-height:1.15;margin-bottom:18px}
+h1 .accent{color:#F5821F}
+.subtitle{opacity:.88;line-height:1.75;max-width:520px;font-size:16px}
+.centered .subtitle{margin:auto}
+.chip{display:inline-block;padding:1px 10px;border-radius:7px;background:rgba(245,130,31,.18);border:1px solid rgba(245,130,31,.45);color:#FFB066;font-weight:700}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.centered .ctas{justify-content:center}
+.btn{border:none;padding:14px 28px;font-size:16px;font-weight:700;border-radius:10px;background:#F5821F;color:#FFFFFF}
+.btn.secondary{background:transparent;color:inherit;border:1.5px solid currentColor}
+.centered .btn.secondary{background:#fff;color:#F5821F;border-color:#F5821F}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;font-size:13px;font-weight:600;opacity:.9}
+.hero-img{width:100%;max-height:420px;object-fit:cover;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.hero-img.wide{max-width:820px;max-height:340px;margin:auto;display:block}
+.circle-wrap{position:relative;width:min(360px,82vw);aspect-ratio:1;margin:auto}
+.circle-wrap .ring2{position:absolute;inset:-16px;border-radius:50%;border:2.5px dashed #F5821F;opacity:.55;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.circle{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid rgba(245,130,31,.35);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.badge-top{position:absolute;top:26px;left:-8px;background:#1E9E4A;color:#fff;font-weight:800;padding:7px 16px;border-radius:999px}
+.badge-bottom{position:absolute;bottom:22px;right:-8px;background:#F5821F;color:#fff;font-weight:800;padding:8px 18px;border-radius:999px}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.collage img{width:100%;height:150px;object-fit:cover;border-radius:16px}
+.collage img.tall{grid-row:span 2;height:316px}
+.stats{max-width:1180px;margin:36px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:#fff;color:#334155;border-radius:14px;padding:16px;text-align:center;box-shadow:0 8px 24px rgba(15,23,42,.1)}
+.stat strong{font-size:22px;color:#F5821F;display:block}
+.stat span{font-size:12px;font-weight:600;opacity:.78}
+main{max-width:1180px;margin:auto;padding:36px 20px 64px}
+.page-hero{background:linear-gradient(135deg, #0D1117 0%, #122A4D 55%, #1E3D6B 100%);color:#FFFFFF;padding:52px 24px;border-radius:20px;text-align:center;margin-bottom:28px}
+.page-hero h1{font-size:clamp(28px,3.5vw,42px);max-width:820px;margin:0 auto 12px}
+.page-hero p{opacity:.88;line-height:1.7;max-width:640px;margin:auto}
+.section-head{text-align:center;max-width:720px;margin:0 auto 22px}
+.section-head .eyebrow{border:none;background:none;margin-bottom:6px}
+.section-head h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.section-head p{color:#64748b;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:40px}
+.card,.cat-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 6px 20px rgba(15,23,42,.06);overflow:hidden}
+.cat-card{padding:22px 16px;text-align:center;display:flex;flex-direction:column;gap:7px;align-items:center}
+.cat-card .icon{font-size:32px}
+.cat-card span{font-size:14px;color:#64748b;line-height:1.5}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:7px}
+.card-body .cat{font-size:12px;font-weight:700;color:#64748b;text-transform:uppercase}
+.card-body p{font-size:14px;color:#475569;line-height:1.5}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-size:18px;font-weight:800}
+.add-btn{background:#F5821F;color:#FFFFFF;border:none;padding:8px 14px;border-radius:8px;font-weight:700;font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.filters button{padding:8px 16px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-weight:600}
+.filters button.active{background:#F5821F;color:#FFFFFF;border-color:#F5821F}
+.combo{background:linear-gradient(135deg,#122A4D,#1E3D6B);color:#fff;border-radius:18px;padding:26px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center;margin-bottom:40px}
+.feature{padding:22px}
+.feature .icon{font-size:28px;display:block;margin-bottom:10px}
+.feature p{color:#64748b;font-size:14px;line-height:1.6;margin-top:6px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:start}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:#334155;margin-bottom:12px}
+input,textarea,select{padding:11px 12px;border-radius:10px;border:1px solid #cbd5e1;font:inherit;font-weight:400}
+footer{background:#122A4D;color:#F8FAFC;padding:36px 24px 28px;text-align:center}
+footer nav{justify-content:center;margin:12px 0}
+footer nav button{color:#F8FAFC}
+footer p{opacity:.88;font-size:14px;line-height:1.6}
+.hidden{display:none}
+.stars{color:#f59e0b;letter-spacing:2px}
+@media(max-width:760px){
+ header{padding:8px 14px} nav{width:100%;flex-wrap:nowrap;overflow-x:auto} nav button{flex:0 0 auto;font-size:13px;padding:7px 10px}
+ .brand span{display:none}.hero{padding:36px 16px 40px}.hero-inner{grid-template-columns:1fr;text-align:center;gap:24px}
+ .ctas,.trust{justify-content:center}.subtitle{margin:auto}.stats{grid-template-columns:1fr 1fr}
+ .cat-grid{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr;gap:12px}.card img{height:110px}
+ .contact-grid{grid-template-columns:1fr}.collage img{height:110px}.collage img.tall{height:236px}
+ .price-row{flex-direction:column;align-items:stretch;gap:8px}.add-btn{width:100%}
+}
+</style>
 </head>
 <body>
-  <div class="demo-banner">
-    <span><strong>Qwiksy</strong> — Live GitHub Pages Preview (Full PHP + MySQL WAMP source in repo)</span>
-    <div>
-      <a href="https://github.com/Thakkar1810/qwiksy" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
-      &nbsp;•&nbsp;
-      <a href="https://thakkar1810.github.io/maitri-thakkar-portfolio/">Back to Maitri's Portfolio</a>
-    </div>
-  </div>
-
-  <header class="header">
-    <div class="header-inner">
-      <a href="#home" class="brand" onclick="switchView('home'); return false;">
-        <img src="./images/logo.jpg" alt="Qwiksy Logo" />
-        <div>Qwik<span>sy</span></div>
-      </a>
-      <nav class="nav">
-        <button class="nav-btn active" data-view="home" onclick="switchView('home')">Home</button>
-        <button class="nav-btn" data-view="products" onclick="switchView('products')">Premixes</button>
-        <button class="nav-btn" data-view="recipes" onclick="switchView('recipes')">Recipes</button>
-        <button class="nav-btn" data-view="reviews" onclick="switchView('reviews')">Reviews</button>
-        <button class="nav-btn" data-view="about" onclick="switchView('about')">About</button>
-        <button class="nav-btn cart-pill" data-view="cart" onclick="switchView('cart')">Cart (<span id="cartCount">0</span>)</button>
-        <button class="nav-btn" data-view="admin" onclick="switchView('admin')">Admin</button>
-        <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">Dark Mode</button>
-      </nav>
-    </div>
-  </header>
-
-  <main id="appRoot"></main>
-
-  <footer class="footer">
-    © 2026 Qwiksy — A Brand of Shree Ram Flour Mill (Est. 1991) • Built by Maitri Thakkar
-  </footer>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const PRODUCTS = [
-      { id: 1, name: 'Thepla Premix', price: 110, img: './images/thepla.jpg', category: 'Breakfast Collection', badge: 'Best Seller', status: 'Available', desc: 'Just add water and roll — soft, spiced Gujarati Theplas in minutes.' },
-      { id: 2, name: 'Khichu Premix', price: 90, img: './images/riceflour.jpg', category: 'Traditional Gujarati', badge: 'Family Favorite', status: 'Available', desc: 'Steam and season — the comforting home-style Khichu.' },
-      { id: 3, name: 'Handvo Premix', price: 130, img: './images/handvo.jpg', category: 'Traditional Gujarati', badge: '100% Vegetarian', status: 'Available', desc: 'Savoury baked Handvo, no overnight fermentation needed.' },
-      { id: 4, name: 'Dhokla Premix', price: 95, img: './images/idlii.jpg', category: 'Steam and Serve', badge: 'Best Seller', status: 'Available', desc: 'Soft, spongy Dhokla ready in 10 minutes flat.' },
-      { id: 5, name: 'Khaman Premix', price: 95, img: './images/chana.jpg', category: 'Steam and Serve', badge: 'Ready in 10 Min', status: 'Available', desc: 'Fluffy, tangy Khaman — a classic Gujarati favourite.' },
-      { id: 6, name: 'Gota Premix', price: 100, img: './images/Vada.jpg', category: 'Fry and Enjoy', badge: 'Trending', status: 'Available', desc: 'Crispy monsoon-special Gota, ready to fry.' },
-      { id: 7, name: 'Kathiyawadi Vada Premix', price: 105, img: './images/Vada.jpg', category: 'Fry and Enjoy', badge: 'Healthy Choice', status: 'Available', desc: 'Spicy, crunchy Kathiyawadi-style Vada.' },
-      { id: 8, name: 'Bhajiya Mix', price: 85, img: './images/chorafli.jpg', category: 'Fry and Enjoy', badge: 'Easy to Cook', status: 'Available', desc: 'Crispy Bhajiya for rainy days and evening chai.' },
-      { id: 9, name: 'Dahi Vada Premix', price: 115, img: './images/papdi.jpg', category: 'Qwiksy Innovations', badge: 'New Launch', status: 'Coming Soon', desc: 'Soft melt-in-mouth Dahi Vada — launching soon!' },
-      { id: 10, name: 'Fafda Premix', price: 0, img: './images/chorafli.jpg', category: 'Qwiksy Innovations', badge: 'New Launch', status: 'Coming Soon', desc: 'Crispy, flaky Fafda — launching soon!' }
-    ];
-
-    const RECIPES = [
-      { name: 'Thepla Kathi Roll-ups', product: 'Thepla Premix', time: '15 Mins', serves: '2 Servings', steps: ['Knead Qwiksy Thepla Premix with water and 1 tsp oil.', 'Roast thin discs on a tawa until golden brown.', 'Spread green chutney, add paneer cubes & capsicum, and roll tight.'] },
-      { name: 'Classic Gujarati Khichu', product: 'Khichu Premix', time: '10 Mins', serves: '2 Servings', steps: ['Boil 2.5 cups water in a pan.', 'Whisk in Qwiksy Khichu Premix smoothly without lumps.', 'Steam 6 minutes, drizzle groundnut oil & pickle masala.'] },
-      { name: 'Crispy Baked Sesame Handvo', product: 'Handvo Premix', time: '25 Mins', serves: '4 Servings', steps: ['Mix Handvo Premix with curd & water.', 'Temper mustard seeds, curry leaves, and sesame seeds.', 'Bake or pan-roast until crisp golden crust forms.'] }
-    ];
-
-    const REVIEWS = [
-      { author: 'Priya Shah', product: 'Thepla Premix', rating: 5, text: 'Absolutely loved the Thepla Premix! Soft, perfectly spiced, and ready in minutes.' },
-      { author: 'Rohan Patel', product: 'Dhokla Premix', rating: 5, text: 'The Dhokla comes out spongy every single time. Zero effort, maximum taste.' },
-      { author: 'Meera Desai', product: 'Khichu Premix', rating: 4, text: 'Khichu Premix is excellent! Quick to prepare and authentic taste.' },
-      { author: 'Ashok Trivedi', product: 'Gota Premix', rating: 5, text: 'Monsoon and Gota are a perfect pair — crispy outside, soft inside!' },
-      { author: 'Nisha Mehta', product: 'Handvo Premix', rating: 5, text: 'Genuine Gujarati taste without any preservatives!' },
-      { author: 'Kiran Joshi', product: 'Thepla Premix', rating: 4, text: 'Very convenient for breakfast and travel food.' }
-    ];
-
-    const state = {
-      view: 'home',
-      category: 'All',
-      cart: [],
-      wishlist: [],
-      reviews: [...REVIEWS],
-      orders: [
-        { id: 'QWK-101', customer: 'Demo Customer', items: 'Special Combo Offer (Thepla + Khichu + Gota)', total: 199, payment: 'Cash on Delivery', status: 'Pending' }
-      ],
-      invoice: null
-    };
-
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg; el.style.display = 'block';
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => { el.style.display = 'none'; }, 2400);
-    }
-
-    function toggleTheme() {
-      const root = document.documentElement;
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      document.getElementById('themeBtn').textContent = next === 'dark' ? 'Light Mode' : 'Dark Mode';
-    }
-
-    function switchView(v) {
-      state.view = v;
-      document.querySelectorAll('.nav-btn[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function addToCart(id) {
-      const prod = id === 999
-        ? { id: 999, name: 'Special Combo Offer (Thepla + Khichu + Gota Premix)', price: 199 }
-        : PRODUCTS.find(p => p.id === id);
-      if (!prod) return;
-      const existing = state.cart.find(c => c.id === prod.id);
-      if (existing) existing.qty += 1; else state.cart.push({ ...prod, qty: 1 });
-      updateCartCount();
-      showToast('Added "' + prod.name + '" to cart');
-    }
-
-    function updateQty(id, delta) {
-      state.cart = state.cart.map(c => c.id === id ? { ...c, qty: c.qty + delta } : c).filter(c => c.qty > 0);
-      updateCartCount();
-      render();
-    }
-
-    function toggleWish(id) {
-      if (state.wishlist.includes(id)) state.wishlist = state.wishlist.filter(w => w !== id);
-      else state.wishlist.push(id);
-      render();
-    }
-
-    function updateCartCount() {
-      document.getElementById('cartCount').textContent = state.cart.reduce((s, i) => s + i.qty, 0);
-    }
-
-    function placeOrder(e) {
-      e.preventDefault();
-      if (!state.cart.length) return;
-      const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-      const order = {
-        id: 'QWK-' + Math.floor(200 + Math.random() * 799),
-        customer: document.getElementById('custName').value || 'Guest',
-        items: state.cart.map(i => `${i.name} × ${i.qty}`).join(', '),
-        lineItems: [...state.cart],
-        total,
-        payment: document.getElementById('payMethod').value,
-        status: 'Pending'
-      };
-      state.orders.unshift(order);
-      state.invoice = order;
-      state.cart = [];
-      updateCartCount();
-      render();
-      showToast('Order placed! Invoice #' + order.id + ' generated.');
-    }
-
-    function addReview(e) {
-      e.preventDefault();
-      state.reviews.unshift({
-        author: document.getElementById('revName').value,
-        product: document.getElementById('revProd').value,
-        rating: Number(document.getElementById('revRate').value),
-        text: document.getElementById('revText').value
-      });
-      render();
-      showToast('Thank you for your review!');
-    }
-
-    function toggleOrder(id) {
-      const ord = state.orders.find(o => o.id === id);
-      if (ord) ord.status = ord.status === 'Pending' ? 'Delivered' : 'Pending';
-      render();
-    }
-
-    function productCardHtml(p) {
-      const liked = state.wishlist.includes(p.id);
-      return `
-        <article class="card">
-          <div class="card-img">
-            <img src="${p.img}" alt="${p.name}" loading="lazy" />
-            <span class="card-tag">${p.badge}</span>
-            <button class="wish-btn" onclick="toggleWish(${p.id})" title="Wishlist">${liked ? '❤️' : '🤍'}</button>
-          </div>
-          <div class="card-body">
-            <span class="card-cat">${p.category}</span>
-            <h3>${p.name}</h3>
-            <p class="card-desc">${p.desc}</p>
-            <div class="card-foot">
-              <span class="price">${p.price > 0 ? '₹' + p.price : 'Launching Soon'}</span>
-              ${p.status === 'Available'
-                ? `<button class="btn btn-orange" style="padding:8px 14px;font-size:13px;" onclick="addToCart(${p.id})">+ Add to Cart</button>`
-                : `<span style="font-size:12px;font-weight:700;color:#D97706;">Coming Soon</span>`}
-            </div>
-          </div>
-        </article>`;
-    }
-
-    function render() {
-      const root = document.getElementById('appRoot');
-      if (state.view === 'home') {
-        root.innerHTML = `
-          <section class="hero">
-            <div class="hero-inner">
-              <div>
-                <div class="eyebrow">Authentic Gujarati Premixes • Since 1991</div>
-                <h1>Homemade Gujarati Taste in <span>10 Minutes</span></h1>
-                <p>Zero preservatives. 100% Vegetarian. Crafted by Shree Ram Flour Mill so every family enjoys fresh Thepla, Khichu, Handvo, Dhokla &amp; Gota effortlessly.</p>
-                <div class="btn-row">
-                  <button class="btn btn-orange" onclick="switchView('products')">Explore Premixes</button>
-                  <button class="btn btn-outline-light" onclick="switchView('recipes')">View Recipes</button>
-                </div>
-              </div>
-              <div class="hero-ring-wrap">
-                <div class="hero-ring-spin"></div>
-                <div class="hero-circle"><img src="./images/logo.jpg" alt="Qwiksy Brand" /></div>
-                <span class="badge-veg">100% VEG</span>
-                <span class="badge-1991">SINCE 1991</span>
-              </div>
-            </div>
-          </section>
-          <div class="container">
-            <div class="combo-box">
-              <div>
-                <span style="background:#F5821F;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;">SPECIAL COMBO OFFER</span>
-                <h2 style="margin-top:8px;">Thepla + Khichu + Gota Premix Trio</h2>
-                <p style="opacity:.82;font-size:14px;">Our best-selling family starter bundle at an exclusive festive price.</p>
-              </div>
-              <div style="display:flex;align-items:center;gap:14px;">
-                <div><span style="text-decoration:line-through;opacity:.65;">₹300</span> <strong style="font-size:26px;color:#FFB066;">₹199</strong></div>
-                <button class="btn btn-orange" onclick="addToCart(999)">Add Combo to Cart</button>
-              </div>
-            </div>
-            <h2 style="margin-bottom:18px;">Featured Premixes</h2>
-            <div class="grid">${PRODUCTS.slice(0, 4).map(productCardHtml).join('')}</div>
-          </div>`;
-      } else if (state.view === 'products') {
-        const cats = ['All', 'Breakfast Collection', 'Traditional Gujarati', 'Steam and Serve', 'Fry and Enjoy', 'Qwiksy Innovations'];
-        const list = state.category === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === state.category);
-        root.innerHTML = `
-          <div class="container">
-            <h1 style="margin-bottom:8px;">Qwiksy Premix Catalog</h1>
-            <p style="color:var(--soft);margin-bottom:20px;">Browse all premixes (${state.wishlist.length} wishlisted).</p>
-            <div class="cats">
-              ${cats.map(c => `<button class="cat-btn ${state.category === c ? 'active' : ''}" onclick="state.category='${c}';render();">${c}</button>`).join('')}
-            </div>
-            <div class="grid">${list.map(productCardHtml).join('')}</div>
-          </div>`;
-      } else if (state.view === 'recipes') {
-        root.innerHTML = `
-          <div class="container">
-            <h1 style="margin-bottom:8px;">Qwiksy Kitchen Recipes</h1>
-            <p style="color:var(--soft);margin-bottom:24px;">Step-by-step quick preparation guides using Qwiksy premixes.</p>
-            <div class="grid">
-              ${RECIPES.map(r => `
-                <article class="panel">
-                  <span style="color:#F5821F;font-size:12px;font-weight:800;">${r.product} • ${r.time} • ${r.serves}</span>
-                  <h3 style="margin:8px 0 12px;">${r.name}</h3>
-                  <ol style="padding-left:18px;color:var(--soft);font-size:13.5px;line-height:1.7;">
-                    ${r.steps.map(s => `<li>${s}</li>`).join('')}
-                  </ol>
-                </article>`).join('')}
-            </div>
-          </div>`;
-      } else if (state.view === 'reviews') {
-        root.innerHTML = `
-          <div class="container">
-            <h1 style="margin-bottom:20px;">Customer Reviews</h1>
-            <div class="grid" style="margin-bottom:28px;">
-              ${state.reviews.map(r => `
-                <div class="panel">
-                  <div style="color:#F59E0B;margin-bottom:6px;">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
-                  <p style="font-size:14px;color:var(--soft);margin-bottom:10px;">“${r.text}”</p>
-                  <strong>${r.author}</strong> <span style="font-size:12px;color:var(--soft);">• ${r.product}</span>
-                </div>`).join('')}
-            </div>
-            <form class="panel" onsubmit="addReview(event)" style="max-width:560px;display:grid;gap:12px;">
-              <h3>Share Your Experience</h3>
-              <input id="revName" placeholder="Your Name" required />
-              <select id="revProd">${PRODUCTS.slice(0, 8).map(p => `<option>${p.name}</option>`).join('')}</select>
-              <select id="revRate"><option value="5">5 Stars</option><option value="4">4 Stars</option></select>
-              <textarea id="revText" rows="3" placeholder="Your review..." required></textarea>
-              <button type="submit" class="btn btn-orange">Post Review</button>
-            </form>
-          </div>`;
-      } else if (state.view === 'about') {
-        root.innerHTML = `
-          <div class="container">
-            <div class="panel" style="display:grid;gap:14px;max-width:860px;">
-              <span style="color:#F5821F;font-weight:800;font-size:12px;text-transform:uppercase;">About Qwiksy</span>
-              <h1>Modern Premix Convenience Backed by Trust Since 1991</h1>
-              <p style="color:var(--soft);line-height:1.75;">Qwiksy is the modern ready-to-cook premix brand from Shree Ram Flour Mill, Anand, Gujarat. Designed in PHP &amp; MySQL with token-based session security, self-healing schema initialization, dynamic cart &amp; wishlist, and full admin operations.</p>
-              <p style="color:var(--soft);"><strong>Location:</strong> Anand, Gujarat, India • <strong>Built by:</strong> Maitri Thakkar</p>
-            </div>
-          </div>`;
-      } else if (state.view === 'cart') {
-        const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
-        root.innerHTML = `
-          <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
-            <div class="panel">
-              <h2 style="margin-bottom:14px;">Shopping Cart</h2>
-              ${state.cart.length === 0 ? '<p style="color:var(--soft);">Cart is empty. Add premixes to test checkout &amp; invoice.</p>' : `
-                <div style="display:grid;gap:12px;margin-bottom:18px;">
-                  ${state.cart.map(c => `
-                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;">
-                      <div><strong>${c.name}</strong><div style="font-size:12.5px;color:var(--soft);">₹${c.price} × ${c.qty} = ₹${c.price * c.qty}</div></div>
-                      <div style="display:flex;gap:6px;">
-                        <button class="cat-btn" style="padding:4px 10px;" onclick="updateQty(${c.id},-1)">-</button>
-                        <button class="cat-btn" style="padding:4px 10px;" onclick="updateQty(${c.id},1)">+</button>
-                      </div>
-                    </div>`).join('')}
-                </div>
-                <div style="font-size:18px;font-weight:800;margin-bottom:16px;">Total: ₹${total}</div>
-                <form onsubmit="placeOrder(event)" style="display:grid;gap:10px;">
-                  <input id="custName" placeholder="Full Name" value="Aarav Patel" required />
-                  <select id="payMethod"><option>UPI / Online</option><option>Cash on Delivery</option></select>
-                  <button type="submit" class="btn btn-orange">Place Order &amp; Generate Invoice</button>
-                </form>`}
-            </div>
-            ${state.invoice ? `
-              <div class="panel" style="border-color:#F5821F;">
-                <h2 style="margin-bottom:10px;">Invoice #${state.invoice.id}</h2>
-                <p style="font-size:13.5px;color:var(--soft);margin-bottom:12px;">Customer: <strong>${state.invoice.customer}</strong> • ${state.invoice.payment}</p>
-                <table><thead><tr><th>Item</th><th>Qty</th><th>Amount</th></tr></thead>
-                  <tbody>${state.invoice.lineItems.map(l => `<tr><td>${l.name}</td><td>${l.qty}</td><td>₹${l.price * l.qty}</td></tr>`).join('')}</tbody>
-                </table>
-                <div style="text-align:right;font-weight:800;font-size:18px;margin-top:14px;">Grand Total: ₹${state.invoice.total}</div>
-              </div>` : ''}
-          </div>`;
-      } else if (state.view === 'admin') {
-        root.innerHTML = `
-          <div class="container">
-            <div class="panel">
-              <h2 style="margin-bottom:14px;">Qwiksy Admin Operations Dashboard</h2>
-              <div style="overflow-x:auto;">
-                <table>
-                  <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
-                  <tbody>
-                    ${state.orders.map(o => `
-                      <tr>
-                        <td><strong>${o.id}</strong></td><td>${o.customer}</td><td>${o.items}</td>
-                        <td>₹${o.total}</td><td>${o.payment}</td><td><strong>${o.status}</strong></td>
-                        <td><button class="cat-btn" style="padding:4px 10px;" onclick="toggleOrder('${o.id}')">Toggle Status</button></td>
-                      </tr>`).join('')}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>`;
-      }
-    }
-    render();
-  </script>
+<div id="app"></div>
+<script>
+const C = {"id": "qwiksy", "brandName": "Qwiksy", "brandTag": "Swad jo Dill mein rahe", "topBar": "Swad jo Dill mein rahe • Instant Gujarati Premixes Since 1991 • 100% Vegetarian • Zero Preservatives • Ready in 10 Minutes • Free Recipe Ideas With Every Pack", "navLinks": ["Home", "Products", "Recipes", "Reviews", "About", "Contact"], "fontFamily": "'Segoe UI', Tahoma, Geneva, Verdana, Arial, sans-serif", "ui": {"topBarBg": "#122A4D", "topBarText": "#FFFFFF", "marquee": true, "headerBg": "#FFFFFF", "headerText": "#122A4D", "brandColor": "#F5821F", "navText": "#5B6472", "navActiveBg": "#FFF0E2", "navActiveText": "#F5821F", "loginBg": "#F5821F", "loginText": "#FFFFFF", "themeToggle": true, "eyebrowVariant": "outline-pill", "btnRadius": 10, "showStats": true, "heroImageStyle": "circle", "heroBadgeTop": "100% Veg", "heroBadgeBottom": "Since 1991", "titleParts": [["Ghar Jaisa Swad, "], ["Qwiksy", "accent"], [" Speed & Taste"]], "trustItems": ["Zero Preservatives", "100% Vegetarian", "Ready in 10 Min"]}, "pages": {"about": {"eyebrow": "Our Story", "title": "Bringing authentic Gujarati taste to kitchens worldwide since 1991", "subtitle": "Swad jo Dill mein rahe — Made in Anand", "paragraphs": ["Founded in 1991 in Anand, the milk capital of India, Qwiksy began as a small family project to make healthy, easy-to-cook Gujarati morning snacks for busy college students and working parents.", "Our mission is simple: zero chemicals, zero preservatives, 100% vegetarian, and absolute loyalty to traditional taste. We blend high-grade pulses and spices in hygienic facilities so you get Nani's kitchen taste in just 10 minutes flat.", "Follow @Qwiksy_India for recipe reels, cooking tips, monsoon special offers & customer stories!"], "cards": [{"icon": "🌿", "title": "100% Pure & Veg", "desc": "Zero chemical preservatives, zero artificial colours, strictly vegetarian formulations."}, {"icon": "⏱️", "title": "Ready in 10 Min", "desc": "Skip sorting grains or fermenting batters. Just add water/yogurt and steam/fry."}, {"icon": "🏺", "title": "Authentic Swad", "desc": "Tested and refined recipes matching the Kathiyawadi & Charotar flavor traditions."}], "timeline": [["1991", "Humble Beginnings", "Started mixing flours in a home kitchen in Anand, supplying local dry grocery shops."], ["2005", "Small Factory Setup", "Inaugurated our GIDC facility with automatic cleaning & packaging machinery."], ["2018", "Gujarat-wide Network", "Distributed to retail shelves across Vadodara, Ahmedabad and beyond."]]}, "contact": {"title": "Get In Touch", "subtitle": "Have a question, feedback, or bulk order enquiry? Drop us a message and our team will get back to you within 24 hours.", "address": "Qwiksy, Anand, Gujarat — 388001", "phone": "+91 98243 37899", "email": "hello@qwiksy.in", "hours": "Monday – Friday: 9:00 AM – 6:00 PM • Saturday: 9:00 AM – 2:00 PM • Sunday: Closed"}, "recipes": [{"name": "Thepla Kathi Roll-ups", "product": "Thepla Premix", "time": "15 Mins", "serves": "2 Servings", "level": "Easy", "desc": "Roll up spiced potato mash or paneer inside freshly rolled Theplas for a perfect kid-friendly lunchbox meal.", "ingredients": ["Qwiksy Thepla Premix", "Water & 1 tsp oil", "Paneer cubes", "Chopped capsicum", "Green chutney", "Chat masala"], "steps": ["Knead the premix with water and oil into a soft dough.", "Roll thin flatbreads and roast on a tawa until golden spots appear.", "Spread green chutney, add paneer filling and capsicum.", "Sprinkle chat masala, roll tightly and serve hot."]}, {"name": "Classic Khichu", "product": "Khichu Premix", "time": "10 Mins", "serves": "2 Servings", "level": "Very Easy", "desc": "Comforting home-style steamed Khichu with hot groundnut oil and pickle masala.", "ingredients": ["Qwiksy Khichu Premix", "2.5 cups water", "Groundnut oil", "Pickle masala"], "steps": ["Boil water with a pinch of salt.", "Whisk in the premix slowly to avoid lumps.", "Cover and steam on low for 5–7 minutes.", "Drizzle groundnut oil, sprinkle pickle masala and serve warm."]}, {"name": "Crispy Baked Sesame Handvo", "product": "Handvo Premix", "time": "25 Mins", "serves": "4 Servings", "level": "Medium", "desc": "Savoury lentil cake with grated bottle gourd, tempered with mustard and sesame.", "ingredients": ["Qwiksy Handvo Premix", "Sour curd + water", "Grated lauki", "Sesame seeds", "Mustard seeds", "Curry leaves"], "steps": ["Mix premix with curd and water into a thick batter.", "Fold in grated lauki and rest 5 minutes.", "Pour mustard-sesame tempering over the batter.", "Bake at 180°C for 25 minutes until crispy and golden."]}, {"name": "Fusion Cheese Steamed Dhokla", "product": "Dhokla Premix", "time": "12 Mins", "serves": "3 Servings", "level": "Easy", "desc": "Soft spongy Dhokla layered with grated cheese and green chillies.", "ingredients": ["Qwiksy Dhokla Premix", "Water + oil", "Grated cheddar cheese", "Mustard seeds", "Green chillies"], "steps": ["Mix premix into a smooth batter.", "Steam half the batter for 3 minutes.", "Add cheese layer, pour remaining batter.", "Steam 8–10 minutes, temper and cut into squares."]}, {"name": "Tangy Khaman Dhokla Chaat", "product": "Khaman Premix", "time": "15 Mins", "serves": "2 Servings", "level": "Easy", "desc": "Khaman topped with yoghurt, tamarind and mint chutneys and nylon sev.", "ingredients": ["Qwiksy Khaman Premix", "Whisked curd", "Tamarind chutney", "Mint chutney", "Nylon sev", "Coriander"], "steps": ["Prepare fluffy Khaman as per pack instructions.", "Crumble pieces into a bowl.", "Drizzle curd and both chutneys.", "Top with sev and coriander, serve immediately."]}, {"name": "Crispy Dakor Gota Platter", "product": "Gota Premix", "time": "12 Mins", "serves": "4 Servings", "level": "Easy", "desc": "Crispy monsoon Gota platter, best with hot chai and chutney.", "ingredients": ["Qwiksy Gota Premix", "Water", "Oil for frying", "Green chutney"], "steps": ["Mix premix into a thick batter and rest 5 minutes.", "Drop spoonfuls into hot oil.", "Fry until deep golden and crispy.", "Serve hot with chutney and chai."]}]}, "theme": {"headerBg": "#122A4D", "headerText": "#FFFFFF", "accent": "#F5821F", "accentText": "#FFFFFF", "pageBg": "#F8FAFC", "surfaceBg": "#FFFFFF", "heroGradient": "linear-gradient(135deg, #0D1117 0%, #122A4D 55%, #1E3D6B 100%)", "heroText": "#FFFFFF", "mutedText": "#64748B"}, "hero": {"eyebrow": "Authentic Gujarati Flavor • Since 1991", "title": "Ghar Jaisa Swad, Qwiksy Speed & Taste", "subtitle": "Authentic Gujarati premixes crafted with 30+ years of tradition. From Thepla to Dhokla & Gota — 100% vegetarian, zero preservatives, ready in just 10 minutes!", "heroImage": "https://thakkar1810.github.io/maitri-thakkar-portfolio/demos/qwiksy/logo.jpg", "logoImage": "https://thakkar1810.github.io/maitri-thakkar-portfolio/demos/qwiksy/logo.jpg", "badges": ["Zero Preservatives", "100% Vegetarian", "Ready in 10 Min"], "primaryBtn": "Shop Premixes", "secondaryBtn": "Explore Recipes", "stats": [["1991", "Trusted Since"], ["20+", "Premix Varieties"], ["100%", "Vegetarian"], ["10 min", "Ready Time"]]}, "comboBanner": {"badge": "SPECIAL COMBO OFFER", "title": "Festival Family Combo Pack — Thepla + Khichu + Gota Premix", "price": 199, "originalPrice": 300, "description": "Best-selling trio bundle from qwiksy_db with instant invoice generation."}, "categorySection": {"eyebrow": "Browse By Category", "title": "Find Your Perfect Premix", "subtitle": "Explore our hand-curated collections — from morning Thepla to evening Bhajiya."}, "categoryCards": [{"name": "Breakfast Collection", "desc": "Start your day the Gujarati way — Thepla, Handvo & more.", "icon": "🌅"}, {"name": "Traditional Gujarati", "desc": "Authentic recipes passed down through generations.", "icon": "🏺"}, {"name": "Steam & Serve", "desc": "Soft, fluffy Dhokla and Khaman ready in minutes.", "icon": "♨️", "filter": "Steam and Serve"}, {"name": "Fry & Enjoy", "desc": "Crispy Gota, Vada & Bhajiya for every occasion.", "icon": "🍳", "filter": "Fry and Enjoy"}, {"name": "Qwiksy Innovations", "desc": "Exciting new launches — stay tuned for something special!", "icon": "✨"}], "productsSection": {"eyebrow": "Top Picks", "title": "Our Most-Loved Premixes", "subtitle": "Scroll to explore — fresh out of our Gujarati kitchen."}, "featuresSection": {"eyebrow": "Why Choose Us", "title": "The Qwiksy Promise", "subtitle": "Six reasons why thousands of families trust us for their daily cooking."}, "features": [{"icon": "🏆", "title": "Trusted Since 1991", "desc": "Over 30 years of crafting authentic Kathiyawadi & Gujarati premixes with traditional taste and consistency."}, {"icon": "🌿", "title": "100% Pure & Veg", "desc": "No chemical preservatives, no artificial colors or additives. Pure high-grade pulses and spices only."}, {"icon": "⏱️", "title": "Ready in Minutes", "desc": "From pack to plate in 10 minutes flat. Skip grain sorting and batter fermentation completely."}, {"icon": "🛡️", "title": "Hygienic Processing", "desc": "Processed in our certified Anand facility with automated cleaning, grinding, and moisture-proof sealing."}, {"icon": "🧺", "title": "Wide Variety", "desc": "From morning Thepla and Khaman to evening Gota & Handvo — authentic taste for every mealtime."}, {"icon": "🚚", "title": "Easy Online Order", "desc": "Order directly online with instant order tracking, saved addresses, and secure payment options."}], "footer": {"tagline": "Swad jo Dill mein rahe • Est. 1991 — Anand, Gujarat", "contact": "Anand, Gujarat 388001 • hello@qwiksy.in • @Qwiksy_India", "copyright": "© Qwiksy. All rights reserved."}, "categories": ["All", "Breakfast Collection", "Traditional Gujarati", "Steam and Serve", "Fry and Enjoy", "Qwiksy Innovations"], "products": [{"id": 1, "name": "Thepla Premix", "price": 110, "category": "Breakfast Collection", "badge": "Best Seller", "status": "Available", "stock": 49, "image": "https://thakkar1810.github.io/maitri-thakkar-portfolio/demos/qwiksy/thepla.jpg", "description": "Just add water and roll — soft, spiced Theplas in minutes."}, {"id": 2, "name": "Khichu Premix", "price": 90, "category": "Traditional Gujarati", "badge": "Family Favorite", "status": "Available", "stock": 59, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Khichu.JPG?width=800", "description": "Steam and season — the comforting home-style Khichu."}, {"id": 3, "name": "Handvo Premix", "price": 130, "category": "Traditional Gujarati", "badge": "100% Vegetarian", "status": "Available", "stock": 40, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Handvo_Gujarati_Food.jpg?width=800", "description": "Savoury baked Handvo, no overnight fermentation needed."}, {"id": 4, "name": "Dhokla Premix", "price": 95, "category": "Steam and Serve", "badge": "Best Seller", "status": "Available", "stock": 70, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/White_Dhokla.jpg?width=800", "description": "Soft, spongy Dhokla ready in 10 minutes flat."}, {"id": 5, "name": "Khaman Premix", "price": 95, "category": "Steam and Serve", "badge": "Ready in 10 Min", "status": "Available", "stock": 55, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gujarati_Dhokla_(Khaman_Dhokla).jpg?width=800", "description": "Fluffy, tangy Khaman — a classic Gujarati favourite."}, {"id": 6, "name": "Gota Premix", "price": 100, "category": "Fry and Enjoy", "badge": "Trending", "status": "Available", "stock": 44, "image": "https://img-global.cpcdn.com/recipes/5c251c041566e1b1/751x532cq70/dakor-na-gota-gujarati-gram-flour-fritters-recipe-main-photo.jpg", "description": "Crispy monsoon-special Gota, ready to fry."}, {"id": 7, "name": "Kathiyawadi Vada Premix", "price": 105, "category": "Fry and Enjoy", "badge": "Healthy Choice", "status": "Available", "stock": 35, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vada_Food.jpg?width=800", "description": "Spicy, crunchy Kathiyawadi-style Vada."}, {"id": 8, "name": "Bhajiya Mix", "price": 85, "category": "Fry and Enjoy", "badge": "Easy to Cook", "status": "Available", "stock": 80, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pakora.jpg?width=800", "description": "Crispy Bhajiya for rainy days and evening chai."}, {"id": 9, "name": "Dahi Vada Premix", "price": 115, "category": "Qwiksy Innovations", "badge": "New Launch", "status": "Coming Soon", "stock": 0, "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dahi_vada.jpg?width=800", "description": "Soft melt-in-mouth Dahi Vada — launching soon!"}], "reviews": [{"author": "Priya Shah", "product": "Thepla Premix", "rating": 5, "text": "Absolutely loved the Thepla Premix! Soft, perfectly spiced, and ready in minutes."}, {"author": "Meera Desai", "product": "Khichu Premix", "rating": 4, "text": "Khichu Premix is excellent! Quick to prepare and authentic Gujarati taste."}, {"author": "Ashok Trivedi", "product": "Gota Premix", "rating": 5, "text": "Crispy on the outside, soft inside. Our family loves it with green chutney!"}], "initialOrders": [{"id": "QWK-101", "customer": "Priya Shah", "items": "Special Combo Offer (Thepla + Khichu + Gota)", "total": 199, "payment": "Cash on Delivery", "status": "Pending", "date": "2026-07-21"}, {"id": "QWK-102", "customer": "Nisha Mehta", "items": "Handvo Premix × 2, Dhokla Premix × 1", "total": 355, "payment": "UPI / Online", "status": "Delivered", "date": "2026-07-20"}]};
+let page='home', category='All', cart=[], orders=C.initialOrders||[], authMode='login', openRecipe=null, dark=false;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cartCount=()=>cart.reduce((a,i)=>a+i.qty,0);
+const cartTotal=()=>cart.reduce((a,i)=>a+i.price*i.qty,0);
+function go(p){page=p;render();window.scrollTo({top:0,behavior:'smooth'})}
+function addCart(id){const prod=id===999?{id:999,name:C.comboBanner.title,price:C.comboBanner.price,image:C.hero.heroImage}:C.products.find(p=>p.id===id);const ex=cart.find(i=>i.id===id);if(ex)ex.qty++;else cart.push({...prod,qty:1});render()}
+function qty(id,d){cart=cart.map(i=>i.id===id?{...i,qty:i.qty+d}:i).filter(i=>i.qty>0);render()}
+function setCat(c){category=c;render()}
+function catGo(c){category=c;go('products')}
+function toggleRecipe(n){openRecipe=openRecipe===n?null:n;render()}
+function pageHero(e,t,s){return `<section class="page-hero">${e?`<span class="eyebrow">● ${esc(e)}</span>`:''}<h1>${esc(t)}</h1>${s?`<p>${esc(s)}</p>`:''}</section>`}
+function filters(){const list=C.categories.map(c=>`<button class="${category===c?'active':''}" onclick="setCat('${esc(c).replace(/'/g,"\\'")}')">${esc(c)}</button>`).join('');const n=filtered().length;return `<div class="filters">${list}<span style="color:#64748b;font-weight:600;font-size:14px">Showing ${n} item${n===1?'':'s'}</span></div>`}
+function filtered(){return category==='All'?C.products:C.products.filter(p=>p.category===category)}
+function productGrid(){return `<div class="grid">${filtered().map(p=>`<article class="card"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='${esc(C.hero.logoImage)}'"><div class="card-body"><span class="cat">${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.description)}</p><div class="price-row"><span class="price">₹${p.price}</span>${p.status==='Coming Soon'?'<span style="color:#d97706;font-weight:700;font-size:13px">Coming Soon</span>':`<button class="add-btn" onclick="addCart(${p.id})">🛒 Add to Cart</button>`}</div></div></article>`).join('')}</div>`}
+function home(){
+ const ui=C.ui||{};
+ const title=(ui.titleParts||[[C.hero.title]]).map(([t,k])=>k?`<span class="accent" ${k==='accent-italic'?'style="font-style:italic"':''}>${esc(t)}</span>`:esc(t)).join('');
+ const sub=C.id==='qwiksy'?`Authentic Gujarati premixes crafted with 30+ years of tradition. From <span class="chip">Thepla</span> to <span class="chip">Dhokla &amp; Gota</span> — 100% vegetarian, zero preservatives, ready in just 10 minutes!`:esc(C.hero.subtitle);
+ let media='';
+ if(ui.heroImageStyle==='circle')media=`<div class="circle-wrap"><span class="ring2"></span><img class="circle" src="${esc(C.hero.heroImage)}" alt="${esc(C.brandName)}">${ui.heroBadgeTop?`<span class="badge-top">${esc(ui.heroBadgeTop)}</span>`:''}${ui.heroBadgeBottom?`<span class="badge-bottom">${esc(ui.heroBadgeBottom)}</span>`:''}</div>`;
+ else if(ui.heroImageStyle==='collage')media=`<div class="collage">${(ui.heroCollageImages||[]).map((s,i)=>`<img class="${i===0?'tall':''}" src="${esc(s)}" alt="${esc(C.brandName)}">`).join('')}</div>`;
+ else media=`<img class="hero-img ${ui.heroImageStyle==='wide'?'wide':''}" src="${esc(C.hero.heroImage)}" alt="${esc(C.brandName)}">`;
+ const second=C.hero.secondaryBtn==='Create Account'?"authMode='signup';go('login')":C.hero.secondaryBtn==='Explore Recipes'?"go('recipes')":C.hero.secondaryBtn==='Our Story'?"go('about')":"go('products')";
+ return `<section class="hero"><div class="hero-inner ${ui.heroLayout==='centered'?'centered':''}"><div>
+ ${ui.eyebrowVariant!=='none'?`<span class="eyebrow ${ui.eyebrowVariant==='solid-pill'?'solid':ui.eyebrowVariant==='kicker'?'kicker':''}">● ${esc(C.hero.eyebrow)}</span>`:''}
+ <h1>${title}</h1><p class="subtitle">${sub}</p>
+ <div class="ctas"><button class="btn" onclick="go('products')">${esc(C.hero.primaryBtn||'Shop Now')}</button><button class="btn secondary" onclick="${second}">${esc(C.hero.secondaryBtn||'Explore')}</button></div>
+ ${ui.trustItems?`<div class="trust">${ui.trustItems.map(t=>`<span>✓ ${esc(t)}</span>`).join('')}</div>`:''}
+ </div><div>${media}</div></div>
+ ${ui.showStats&&C.hero.stats?`<div class="stats">${C.hero.stats.map(([v,l])=>`<div class="stat"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('')}</div>`:''}
+ </section><main>
+ ${C.comboBanner?`<div class="combo"><div><strong>${esc(C.comboBanner.badge)}</strong><h2 style="margin:6px 0">${esc(C.comboBanner.title)}</h2><p style="opacity:.88">${esc(C.comboBanner.description)}</p></div><div><span style="text-decoration:line-through;opacity:.7">₹${C.comboBanner.originalPrice}</span> <strong style="font-size:26px;color:#FDE68A">₹${C.comboBanner.price}</strong><br><button class="btn" style="margin-top:10px" onclick="addCart(999)">+ Add Combo</button></div></div>`:''}
+ ${C.categoryCards?`<div class="section-head"><span class="eyebrow">${esc(C.categorySection.eyebrow)}</span><h2>${esc(C.categorySection.title)}</h2><p>${esc(C.categorySection.subtitle||'')}</p></div><div class="cat-grid">${C.categoryCards.map(c=>`<button class="cat-card" onclick="catGo('${esc(c.filter||c.name).replace(/'/g,"\\'")}')"><span class="icon">${c.icon}</span><strong>${esc(c.name)}</strong><span>${esc(c.desc)}</span></button>`).join('')}</div>`:''}
+ <div class="section-head"><span class="eyebrow">${esc(C.productsSection.eyebrow)}</span><h2>${esc(C.productsSection.title)}</h2><p>${esc(C.productsSection.subtitle||'')}</p></div>
+ ${filters()}${productGrid()}
+ ${C.reviews&&C.reviews.length?`<h2 style="margin:44px 0 16px">Customer Reviews</h2><div class="grid">${C.reviews.map(r=>`<div class="panel"><div class="stars">${'★'.repeat(r.rating)}</div><p style="margin:10px 0;color:#334155">“${esc(r.text)}”</p><strong>${esc(r.author)}</strong> <span style="color:#64748b;font-size:13px">• ${esc(r.product)}</span></div>`).join('')}</div>`:''}
+ ${C.features?`<div class="section-head" style="margin-top:52px"><span class="eyebrow">${esc(C.featuresSection.eyebrow)}</span><h2>${esc(C.featuresSection.title)}</h2><p>${esc(C.featuresSection.subtitle||'')}</p></div><div class="grid">${C.features.map(f=>`<article class="card feature"><span class="icon">${f.icon}</span><h3>${esc(f.title)}</h3><p>${esc(f.desc)}</p></article>`).join('')}</div>`:''}
+ </main>`;
+}
+function productsPage(){return `<main>${pageHero(C.productsSection.eyebrow,C.productsSection.title,C.productsSection.subtitle)}${filters()}${productGrid()}</main>`}
+function recipesPage(){return `<main>${pageHero('Kitchen Ideas','Explore Qwiksy Recipe Twists','Turn every Qwiksy premix packet into something extraordinary — 100% vegetarian, zero preservatives.')}<div class="grid">${C.pages.recipes.map(r=>`<article class="card feature"><span style="font-size:12px;font-weight:800;color:${C.theme.accent};text-transform:uppercase">${esc(r.product)}</span><h3 style="margin-top:6px">${esc(r.name)}</h3><p>${esc(r.desc)}</p><p style="font-weight:700;color:#334155;margin:12px 0">⏱️ ${esc(r.time)} • 👥 ${esc(r.serves)} • ${esc(r.level)}</p><button class="btn" style="padding:10px 20px;font-size:14px" onclick="toggleRecipe('${esc(r.name).replace(/'/g,"\\'")}')">${openRecipe===r.name?'Hide Recipe':'View Recipe'}</button>${openRecipe===r.name?`<div style="margin-top:14px"><strong>Ingredients</strong><p>${esc(r.ingredients.join(' • '))}</p><strong>Steps</strong><ol style="margin:6px 0 0 18px;color:#475569;line-height:1.65;font-size:14px">${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}</article>`).join('')}</div></main>`}
+function reviewsPage(){return `<main>${pageHero('Customer Reviews','What customers say about '+C.brandName,'Real stories from real customers.')}<div class="grid">${(C.reviews||[]).map(r=>`<div class="panel"><div class="stars">${'★'.repeat(r.rating)}</div><p style="margin:10px 0;color:#334155">“${esc(r.text)}”</p><strong>${esc(r.author)}</strong> <span style="color:#64748b;font-size:13px">• ${esc(r.product)} • Verified Purchase</span></div>`).join('')}</div><div class="panel" style="margin-top:28px;max-width:640px"><h3 style="margin-bottom:6px">Share Your Experience</h3><p style="color:#64748b;margin-bottom:16px">Tried a ${esc(C.brandName)} product? Tell us what you loved!</p><form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:#15803d;font-weight:700&quot;>✅ Thank you! Your review has been submitted.</p>'"><label>Your Name *<input required placeholder="Your name"></label><label>Your Rating *<select><option>⭐⭐⭐⭐⭐ Excellent</option><option>⭐⭐⭐⭐ Very Good</option><option>⭐⭐⭐ Good</option><option>⭐⭐ Average</option><option>⭐ Poor</option></select></label><label>Your Review *<textarea required rows="4" placeholder="Write your review"></textarea></label><button class="btn" style="width:100%">Submit Review</button></form></div></main>`}
+function aboutPage(){const a=C.pages.about;return `<main>${pageHero(a.eyebrow,a.title,a.subtitle)}<div style="max-width:820px;margin:auto">${a.paragraphs.map(p=>`<p style="color:#334155;line-height:1.8;margin-bottom:16px">${esc(p)}</p>`).join('')}</div><div class="grid" style="margin-top:24px">${a.cards.map(c=>`<article class="card feature"><span class="icon">${c.icon}</span><h3>${esc(c.title)}</h3><p>${esc(c.desc)}</p></article>`).join('')}</div>${a.timeline?`<div style="max-width:820px;margin:36px auto 0"><h2 style="text-align:center;margin-bottom:20px">Our Journey Timeline</h2>${a.timeline.map(([y,t,d])=>`<div class="panel" style="display:flex;gap:18px;margin-bottom:14px"><strong style="color:${C.theme.accent};font-size:20px;min-width:64px">${esc(y)}</strong><div><strong>${esc(t)}</strong><p style="color:#64748b;line-height:1.6;margin-top:4px">${esc(d)}</p></div></div>`).join('')}</div>`:''}</main>`}
+function contactPage(){const c=C.pages.contact;return `<main>${pageHero('Contact',c.title,c.subtitle)}<div class="contact-grid"><div class="panel"><h3 style="margin-bottom:16px">Contact Information</h3><p style="line-height:1.7;margin-bottom:14px">📍 <strong>Address</strong><br>${esc(c.address)}</p><p style="line-height:1.7;margin-bottom:14px">📞 <strong>Phone / WhatsApp</strong><br>${esc(c.phone)}</p><p style="line-height:1.7;margin-bottom:14px">✉️ <strong>Email</strong><br>${esc(c.email)}</p><p style="line-height:1.7">🕐 <strong>Working Hours</strong><br>${esc(c.hours)}</p></div><div class="panel"><h3 style="margin-bottom:6px">Send a Message</h3><p style="color:#64748b;margin-bottom:16px">Fill in the form and we will respond within one business day.</p><form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:#15803d;font-weight:700&quot;>✅ Thank you! Your message has been sent. We will get back within 24 hours.</p>'"><label>Your Name<input required placeholder="Your name"></label><label>Email Address<input type="email" required placeholder="you@example.com"></label><label>Phone Number (Optional)<input type="tel" placeholder="+91"></label><label>Your Message<textarea required rows="4" placeholder="How can we help?"></textarea></label><button class="btn" style="width:100%">Send Message</button></form></div></div></main>`}
+function cartPage(){return `<main>${pageHero('Your Cart','Shopping Cart','Review your items and place your order.')}<div class="contact-grid"><div class="panel"><h3 style="margin-bottom:16px">Cart Items (${cartCount()})</h3>${cart.length?cart.map(i=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #e2e8f0;margin-bottom:12px"><div><strong>${esc(i.name)}</strong><p style="color:#64748b;font-size:14px">₹${i.price} × ${i.qty} = ₹${i.price*i.qty}</p></div><div><button onclick="qty(${i.id},-1)" style="padding:4px 10px">−</button> <strong>${i.qty}</strong> <button onclick="qty(${i.id},1)" style="padding:4px 10px">+</button></div></div>`).join(''):'<p style="color:#64748b">Your cart is empty.</p><button class="btn" style="margin-top:14px" onclick="go(\'products\')">Shop Now</button>'}${cart.length?`<p style="font-size:18px"><strong>Total: ₹${cartTotal()}</strong></p>`:''}</div><div class="panel"><h3 style="margin-bottom:16px">Checkout</h3><form onsubmit="event.preventDefault();placeOrder(this)"><label>Full Name<input name="n" required value="Aarav Patel"></label><label>City<input name="c" required value="Anand, Gujarat"></label><label>Payment<select name="p"><option>UPI / Online</option><option>Cash on Delivery</option><option>Card</option></select></label><button class="btn" style="width:100%" ${cart.length?'':'disabled'}>Place Order • ₹${cartTotal()}</button></form><div id="invoice"></div></div></div></main>`}
+function placeOrder(f){const o={id:C.brandName.slice(0,3).toUpperCase()+'-'+Math.floor(500+Math.random()*400),customer:f.n.value,city:f.c.value,items:cart.map(i=>i.name+' × '+i.qty).join(', '),total:cartTotal(),payment:f.p.value,status:'Pending'};orders=[o,...orders];cart=[];render();document.getElementById('invoice').innerHTML=`<div style="margin-top:18px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px"><strong>✅ Order placed! Invoice ${o.id}</strong><p style="margin-top:8px;line-height:1.6">${esc(o.items)}<br>Total ₹${o.total} • ${esc(o.payment)}<br>${esc(o.customer)}, ${esc(o.city)}</p></div>`}
+function loginPage(){return `<main><div style="display:flex;justify-content:center"><div class="panel" style="width:min(440px,100%)"><h2 style="margin-bottom:6px">${authMode==='signup'?'Create your '+esc(C.brandName)+' account':'Welcome to '+esc(C.brandName)}</h2><p style="color:#64748b;margin-bottom:18px">${authMode==='signup'?'Sign up to continue to your account':'Sign in to continue to your account'}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px"><button onclick="authMode='login';render()" style="padding:10px;border-radius:10px;border:1px solid #e2e8f0;font-weight:700;${authMode!=='admin'?'background:'+C.theme.accent+';color:'+C.theme.accentText:''}">Customer Login</button><button onclick="authMode='admin';render()" style="padding:10px;border-radius:10px;border:1px solid #e2e8f0;font-weight:700;${authMode==='admin'?'background:'+C.theme.accent+';color:'+C.theme.accentText:''}">Admin Login</button></div><form onsubmit="event.preventDefault();go(authMode==='admin'?'admin':'home')"><label>${authMode==='admin'?'Admin Username':'Email Address'}<input type="${authMode==='admin'?'text':'email'}" required placeholder="${authMode==='admin'?'Admin username':'you@example.com'}"></label><label>Password<input type="password" required placeholder="Your password"></label>${authMode==='login'?`<p style="color:${C.theme.accent};font-weight:600;font-size:14px;margin-bottom:12px">Forgot password?</p>`:''}<button class="btn" style="width:100%">${authMode==='signup'?'Create Account':authMode==='admin'?'Admin Sign In':'Sign In'}</button></form><p style="text-align:center;color:#64748b;margin-top:16px">${authMode==='signup'?`Already have an account? <button onclick="authMode='login';render()" style="background:none;border:none;color:${C.theme.accent};font-weight:700">Sign In</button>`:`Don't have an account? <button onclick="authMode='signup';render()" style="background:none;border:none;color:${C.theme.accent};font-weight:700">Create one free</button>`}</p><button onclick="go('home')" style="background:none;border:none;color:#64748b;font-weight:700;margin-top:10px">← Back to Home</button></div></div></main>`}
+function adminPage(){return `<main>${pageHero('Admin Panel',C.brandName+' Orders','Manage customer orders.')}<div class="grid">${orders.map(o=>`<div class="panel"><strong>${esc(o.id)}</strong><p style="margin:8px 0;line-height:1.6;color:#334155">${esc(o.customer)} • ${esc(o.city)}<br>${esc(o.items)}<br><strong>₹${o.total}</strong> • ${esc(o.payment)}</p><span style="font-weight:700;color:${o.status==='Delivered'?'#15803d':'#d97706'}">${esc(o.status)}</span><br><button class="btn" style="margin-top:12px;padding:9px 18px;font-size:14px" onclick="toggleStatus('${esc(o.id)}')">${o.status==='Pending'?'Mark Delivered':'Mark Pending'}</button></div>`).join('')}</div></main>`}
+function toggleStatus(id){orders=orders.map(o=>o.id===id?{...o,status:o.status==='Pending'?'Delivered':'Pending'}:o);render()}
+function render(){
+ const ui=C.ui||{};
+ const nav=(C.navLinks||['Home','Products','About','Contact']).map(l=>{const p=l==='Home'?'home':l.toLowerCase();return `<button class="${page===p?'active':''}" onclick="go('${p}')">${esc(l)}</button>`}).join('');
+ const body=page==='home'?home():page==='products'?productsPage():page==='recipes'?recipesPage():page==='reviews'?reviewsPage():page==='about'?aboutPage():page==='contact'?contactPage():page==='cart'?cartPage():page==='login'?loginPage():adminPage();
+ document.getElementById('app').innerHTML=`
+ ${C.topBar?`<div class="topbar ${ui.marquee?'marquee':''}">${ui.marquee?`<div class="marquee-track"><span>${esc(C.topBar)} &nbsp;•&nbsp; </span><span>${esc(C.topBar)} &nbsp;•&nbsp; </span></div>`:esc(C.topBar)}</div>`:''}
+ <header ${dark?'style="background:#1C2533;color:#F8FAFC"':''}><div class="brand">${ui.hideLogo?'':`<span class="ring"><img src="${esc(C.hero.logoImage)}" alt="${esc(C.brandName)}"></span>`}<div><strong>${ui.brandEmoji?ui.brandEmoji+' ':''}${esc(C.brandName)}</strong>${ui.hideBrandTag?'':`<span>${esc(C.brandTag)}</span>`}</div></div>
+ <nav>${nav}<button onclick="go('cart')">🛒 Cart (${cartCount()})</button><button class="login-btn" onclick="authMode='login';go('login')">→ Login</button>${ui.themeToggle?`<button onclick="dark=!dark;render()" title="Toggle dark mode">☀️ 🌙</button>`:''}<button onclick="go('admin')">🛡️ Admin</button></nav></header>
+ ${body}
+ <footer><strong style="font-size:20px">${esc(C.brandName)}</strong><p>${esc(C.footer.tagline)}</p><nav>${(C.navLinks||[]).map(l=>`<button onclick="go('${l==='Home'?'home':l.toLowerCase()}')">${esc(l)}</button>`).join('')}</nav><p>${esc(C.footer.contact)}</p><p style="opacity:.72;font-size:13px;margin-top:8px">${esc(C.footer.copyright)}</p></footer>`;
+}
+render();
+</script>
 </body>
 </html>
